@@ -23,11 +23,60 @@
         <h2 class="text-2xl font-bold text-gray-800">Our Premium Projects</h2>
         <p class="text-gray-600 mb-4">Expertise in Construction & Design</p>
         
-        <div class="rounded-xl overflow-hidden shadow-md bg-gray-50 mb-4 border border-blue-200">
-            <div class="h-48 bg-gray-300 flex items-center justify-center">
-                <i class="fa-solid fa-building text-4xl text-blue-900"></i>
-                <span class="ml-2 font-semibold italic">[Project Video/Photo Placeholder]</span>
-            </div>
+      [8:41 am, 15/03/2026] Abbas: <div id="video-box" style="width: 100%; text-align: center; padding: 20px;">
+  <p id="loading-text">Loading Latest Project Video...</p>
+</div>
+
+<script>
+  // Aapki Contentful IDs
+  const spaceId = 'ndl42wj3aieb';
+  const accessToken = 'yahan_apna_access_token_paste_karen'; // Jo aapne copy kiya tha
+
+  fetch(https://cdn.contentful.com/spaces/${spaceId}/entries?access_token=${accessToken}&content_type=projectVideo)
+    .then(res => res.json())
+    .then(data => {
+      if (data.items.length > 0) {
+        // Contentful se data nikaalna
+        const videoTitle = data.items[0].fields.videoTitle;
+        let videoUrl = data.items[0].fields.videoUrl;
+
+        // YouTube link ko chalne layak (embed) banana
+        let embedUrl = videoUrl.replace("watch?v=", "embed…
+[9:30 am, 15/03/2026] Abbas: <div id="video-box" class="rounded-xl overflow-hidden shadow-md bg-gray-50 mb-4 border border-gray-200">
+    <div id="video-display">
+        <p style="padding: 40px; text-align: center; color: #666;">Loading Project Video...</p>
+    </div>
+</div>
+
+<script>
+    const spaceId = 'ndl42wj3aieb';
+    const accessToken = 'APKA_TOKEN_YAHAN_PASTE_KAREN'; // <--- Contentful wala Token yahan dalo
+
+    fetch(https://cdn.contentful.com/spaces/${spaceId}/entries?access_token=${accessToken}&content_type=projectVideo)
+    .then(res => res.json())
+    .then(data => {
+        if (data.items && data.items.length > 0) {
+            const fields = data.items[0].fields;
+            let url = fields.videoUrl;
+            
+            // YouTube link ko fix karna
+            let embedUrl = url.replace("watch?v=", "embed/");
+            if(url.includes("youtu.be")) {
+                embedUrl = url.replace("youtu.be/", "www.youtube.com/embed/");
+            }
+
+            document.getElementById('video-display').innerHTML = `
+                <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
+                        src="${embedUrl}" frameborder="0" allowfullscreen></iframe>
+                </div>
+            `;
+        }
+    })
+    .catch(err => {
+        document.getElementById('video-display').innerHTML = '<p style="padding:20px; text-align:center;">Video load nahi ho saki.</p>';
+    });
+</script>
             <div class="p-4">
                 <h3 class="font-bold text-lg text-blue-800 italic underline">Almadina Modern Villa</h3>
                 <p class="text-sm text-gray-700">Location: Bahria Town, Pakistan</p>
